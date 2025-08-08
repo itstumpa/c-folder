@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Grid</title>
+      <style>
+            .header, .nav, .main, .sidebar, .advertise, .footer{
+                  background-color: bisque;
+                  border: 2px solid rgb(232, 113, 92);
+                  padding: 5px;
+                  border-radius: 5px;
+                 
+            }
+.header{
+      grid-area: header;
+}
+.nav{ 
+      grid-area: nav;
+}
+.main{
+      grid-area: main;
+}
+.sidebar{
+      grid-area: sidebar;
+}
+.advertise{
+      grid-area: advertise;
+}
+.footer{
+      grid-area: footer;
+}
+.container{
+       gap: 20px;
+      display: grid;
+      grid-template-areas: 
+      "header header header header"
+      "nav main main sidebar"
+      "nav main main advertise"
+      "footer footer footer footer"
+      ;
+}
+
+@media screen and (max-width: 576px) {
+      .container{
+            grid-template-areas: 
+            "header"
+"nav"
+"main"
+"advertise"
+"sidebar"
+"footer"
+  
+            ;
+      }
+}
+@media screen and (min-width: 576px) and (max-width:992px) {
+      .container{
+            grid-template-areas: 
+"header header header"
+"nav nav nav"
+"sidebar main main"
+"advertise footer footer"
+
+  
+            ;
+      }
+}
+      
+
+
+
+      </style>
+</head>
+<body class="container">
+      <header class="header">
+            <h3>The header</h3>
+      </header>
+
+<nav class="nav">
+      <!-- ul>li*3>a{nav - $} -->
+      <ul>
+      <li><a href="">nav - 1</a></li>
+      <li><a href="">nav - 2</a></li>
+      <li><a href="">nav - 3</a></li>
+</ul>
+</nav>
+<main class="main">
+      <article>
+            <h3>main article - 1</h3>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsam aliquid quis laboriosam assumenda officia fuga iste, in non sapiente temporibus necessitatibus et repellat veniam qui, excepturi voluptates ea, delectus illo.</p>
+      </article>
+      <article>
+            <h3>main article - 2</h3>
+            <p>Quas, iste cumque. Rerum earum unde autem nesciunt doloribus blanditiis inventore facere dolores maxime, non eum necessitatibus beatae distinctio voluptatem tenetur incidunt ea ut sit accusamus vitae dignissimos alias nulla.</p>
+      </article>
+
+</main>
+
+<aside>
+      <div class="sidebar">
+            <h4>Sidebar</h4>
+
+      </div>
+      <div class="advertise">
+            <h4>advertise</h4>
+
+      </div>
+
+</aside>
+  <footer class="footer">
+      <h3>The footer</h3>
+  </footer>
+</body>
+</html>
